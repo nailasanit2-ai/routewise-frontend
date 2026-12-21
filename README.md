@@ -28,19 +28,19 @@ The backend is on Render's free plan and sleeps when idle. Open the backend link
 | Admin | admin@routewise.com | Admin123! |
 | Test user | naila@test.com | test1234 |
 
-## Feature Checklist
+Feature Checklist
 
-- Registration, login and logout
--  Profile page with editable name, home area and work/campus area
--  Route directory with search and filters (origin, destination, mode, fare range)
--  Contribute a route (pending until an admin approves it)
--  Save and remove favourite routes, with a saved routes page
--  Route page with live delay updates, and a form to post one
-- Safety and etiquette guide with category filter, search and bookmarks
--  Admin dashboard: statistics, route approval, edit and delete
--  Admin dashboard: flag or delete delay reports
--  Admin dashboard: add, edit and delete safety guides
--  Admin pages restricted to the admin role
+- ✅ Registration, login and logout
+- ✅ Profile page with editable name, home area and work/campus area
+- ✅ Route directory with search and filters (origin, destination, mode, fare range)
+- ✅ Contribute a route (pending until an admin approves it)
+- ✅ Save and remove favourite routes, with a saved routes page
+- ✅ Route page with live delay updates, and a form to post one
+- ✅ Safety and etiquette guide with category filter, search and bookmarks
+- ✅ Admin dashboard: statistics, route approval, edit and delete
+- ✅ Admin dashboard: flag or delete delay reports
+- ✅ Admin dashboard: add, edit and delete safety guides
+- ✅ Admin pages restricted to the admin role
 
 ## Installation Instructions (run locally)
 
