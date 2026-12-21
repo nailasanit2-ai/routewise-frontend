@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Routes - RouteWise Commute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>RouteWise Commute</h1>
+        <p class="subtitle">Urban shared-transit route and fare guide</p>
+      </div>
+      <nav id="navLinks" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <div class="container status-wrap">
+    <div id="statusMessage" class="alert hidden" role="alert"></div>
+  </div>
+
+  <main class="container main-grid">
+    <section class="card">
+      <div class="card-header">
+        <h2>My Saved Routes</h2>
+        <span id="savedCount" class="mode-tag">0 ROUTES</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Origin</th>
+              <th>Destination</th>
+              <th>Mode</th>
+              <th>Fare</th>
+              <th>Time</th>
+              <th>Peak-hour Note</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="savedTableBody">
+            <tr>
+              <td colspan="7" class="empty-state">Loading saved routes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="saved.js"></script>
+</body>
+</html>

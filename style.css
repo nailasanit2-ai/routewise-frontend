@@ -275,3 +275,76 @@ th {
   background: #ffc93c;
   color: #0b3d5c;
 }
+
+
+.route-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.info-box {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.info-box small {
+  display: block;
+  color: #66788a;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+
+.info-box strong {
+  font-size: 1rem;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  margin: 8px 0 12px;
+}
+
+/* ---------- Guide cards ---------- */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.guide-item {
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.guide-item p {
+  margin: 0;
+  line-height: 1.5;
+  color: #3e4c59;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+.checkbox-row label {
+  margin: 0;
+}

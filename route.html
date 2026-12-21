@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route Details - RouteWise Commute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>RouteWise Commute</h1>
+        <p class="subtitle">Urban shared-transit route and fare guide</p>
+      </div>
+      <nav id="navLinks" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <div class="container status-wrap">
+    <div id="statusMessage" class="alert hidden" role="alert"></div>
+  </div>
+
+  <main class="container main-grid two-col">
+    <!-- Left Card: Post a Delay Update -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Log a Delay</h2>
+        <span class="mode-tag">LIVE UPDATE</span>
+      </div>
+
+      <p id="loginPrompt" class="muted hidden">Please <a href="login.html">log in</a> to post a delay update.</p>
+
+      <form id="delayForm">
+        <div class="form-group">
+          <label for="delayType">What is happening?</label>
+          <select id="delayType" required>
+            <option value="">-- Select a Type --</option>
+            <option value="Traffic">Traffic</option>
+            <option value="Queue">Queue</option>
+            <option value="Delay">Delay</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="note">Note (optional)</label>
+          <textarea id="note" rows="4" placeholder="e.g. Slow movement at Tetteh Quarshie, about 20 minutes extra"></textarea>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Post Update</button>
+          <a href="index.html" class="btn btn-secondary">Back</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Card: Route Details and Recent Updates -->
+    <section class="card">
+      <div class="card-header">
+        <h2 id="routeTitle">Loading route...</h2>
+        <span id="routeMode" class="mode-tag">-</span>
+      </div>
+
+      <div id="routeInfo" class="route-info"></div>
+
+      <h3 class="section-title">Recent Delay Updates</h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Note</th>
+              <th>Reported By</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody id="delaysTableBody">
+            <tr>
+              <td colspan="4" class="empty-state">Loading updates...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="route.js"></script>
+</body>
+</html>

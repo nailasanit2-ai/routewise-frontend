@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety Guide - RouteWise Commute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>RouteWise Commute</h1>
+        <p class="subtitle">Urban shared-transit route and fare guide</p>
+      </div>
+      <nav id="navLinks" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <div class="container status-wrap">
+    <div id="statusMessage" class="alert hidden" role="alert"></div>
+  </div>
+
+  <main class="container main-grid">
+    <section class="card">
+      <div class="card-header">
+        <h2>Commuter Safety &amp; Etiquette Guide</h2>
+        <span id="guideCount" class="mode-tag">0 GUIDES</span>
+      </div>
+
+      <form id="filterForm">
+        <div class="filter-row">
+          <div class="form-group">
+            <label for="filterSearch">Search</label>
+            <input type="text" id="filterSearch" placeholder="e.g. phone, fare, night" />
+          </div>
+          <div class="form-group">
+            <label for="filterCategory">Category</label>
+            <select id="filterCategory">
+              <option value="">All categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="bookmarkOnlyRow" class="checkbox-row hidden">
+          <input type="checkbox" id="bookmarkedOnly" />
+          <label for="bookmarkedOnly">Show only my bookmarked guides</label>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" id="resetBtn" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+
+      <div id="guidesList" class="guide-grid">
+        <p class="empty-state">Loading guides...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="guide.js"></script>
+</body>
+</html>
