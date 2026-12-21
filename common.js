@@ -1,7 +1,9 @@
-// Change this URL when you deploy your backend to Render
-const API_BASE_URL = "http://localhost:5000/api";
 
-// 1. SESSION HELPERS (the login token is kept in the browser)
+const API_BASE_URL = window.location.hostname === "localhost"
+  ? "http://localhost:5000/api"
+  : "https://routewise-backend-8o3h.onrender.com/api";
+
+
 function getToken() {
   return localStorage.getItem("token");
 }

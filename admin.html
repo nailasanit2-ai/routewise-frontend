@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - RouteWise Commute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Verify routes, moderate reports and manage the safety guide</p>
+      </div>
+      <nav id="navLinks" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <div class="container status-wrap">
+    <div id="statusMessage" class="alert hidden" role="alert"></div>
+  </div>
+
+  <main class="container main-grid">
+    <!-- Statistics -->
+    <section class="stats-grid">
+      <div class="stat-card"><small>Total Routes</small><strong id="statTotalRoutes">0</strong></div>
+      <div class="stat-card"><small>Pending Routes</small><strong id="statPendingRoutes">0</strong></div>
+      <div class="stat-card"><small>Delay Updates Logged</small><strong id="statDelays">0</strong></div>
+      <div class="stat-card"><small>Active Commuters (7 days)</small><strong id="statActive">0</strong></div>
+      <div class="stat-card"><small>Registered Users</small><strong id="statUsers">0</strong></div>
+    </section>
+
+    <!-- Tabs -->
+    <section class="tabs">
+      <button type="button" id="tabRoutes" class="btn tab-btn active">Routes</button>
+      <button type="button" id="tabDelays" class="btn tab-btn">Delay Reports</button>
+      <button type="button" id="tabGuides" class="btn tab-btn">Safety Guides</button>
+    </section>
+
+    <!-- Routes panel -->
+    <section id="panelRoutes">
+      <div id="routeEditCard" class="card hidden">
+        <div class="card-header">
+          <h2>Edit Route</h2>
+          <span class="mode-tag editing">EDIT MODE</span>
+        </div>
+
+        <form id="routeEditForm">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="editOrigin">Origin</label>
+              <input type="text" id="editOrigin" required />
+            </div>
+            <div class="form-group">
+              <label for="editDestination">Destination</label>
+              <input type="text" id="editDestination" required />
+            </div>
+            <div class="form-group">
+              <label for="editMode">Mode</label>
+              <select id="editMode" required>
+                <option value="Tro-tro">Tro-tro</option>
+                <option value="Shared Taxi">Shared Taxi</option>
+                <option value="Bus">Bus</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editFare">Fare (GH₵)</label>
+              <input type="number" id="editFare" min="0" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="editTime">Time (min)</label>
+              <input type="number" id="editTime" min="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editPeakNote">Peak-hour Note</label>
+            <textarea id="editPeakNote" rows="2"></textarea>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary">Update Route</button>
+            <button type="button" id="cancelRouteEditBtn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card panel-spacing">
+        <div class="card-header">
+          <h2>All Routes</h2>
+          <select id="routeStatusFilter">
+            <option value="">All statuses</option>
+            <option value="pending">Pending only</option>
+            <option value="approved">Approved only</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Mode</th>
+                <th>Fare</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="routesTableBody">
+              <tr><td colspan="6" class="empty-state">Loading routes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delay reports panel -->
+    <section id="panelDelays" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Delay Reports</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Type</th>
+                <th>Note</th>
+                <th>Reported By</th>
+                <th>When</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="delaysTableBody">
+              <tr><td colspan="7" class="empty-state">Loading reports...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guides panel -->
+    <section id="panelGuides" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="guideFormTitle">Add a Guide</h2>
+          <span id="guideModeBadge" class="mode-tag">CREATE MODE</span>
+        </div>
+
+        <form id="guideForm">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="guideTitle">Title</label>
+              <input type="text" id="guideTitle" placeholder="e.g. Boarding safely" required />
+            </div>
+            <div class="form-group">
+              <label for="guideCategory">Category</label>
+              <input type="text" id="guideCategory" placeholder="e.g. Personal Safety" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guideContent">Content</label>
+            <textarea id="guideContent" rows="4" required></textarea>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" id="guideSubmitBtn" class="btn btn-primary">Add Guide</button>
+            <button type="button" id="cancelGuideEditBtn" class="btn btn-secondary hidden">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card panel-spacing">
+        <div class="card-header">
+          <h2>All Guides</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Content</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="guidesTableBody">
+              <tr><td colspan="4" class="empty-state">Loading guides...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

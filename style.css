@@ -306,7 +306,7 @@ th {
   margin: 8px 0 12px;
 }
 
-/* ---------- Guide cards ---------- */
+
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -347,4 +347,77 @@ th {
 
 .checkbox-row label {
   margin: 0;
+}
+
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card small {
+  display: block;
+  color: #66788a;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.stat-card strong {
+  font-family: "Oswald", Arial, sans-serif;
+  font-size: 2rem;
+  color: #0b3d5c;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: #e4e7eb;
+  color: #1f2933;
+}
+
+.tab-btn.active {
+  background: #0b3d5c;
+  color: #ffffff;
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pill.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.pill.approved {
+  background: #def7ec;
+  color: #03543f;
+}
+
+.pill.flagged {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.row-flagged {
+  background: #fff7ed;
+}
+
+.panel-spacing {
+  margin-top: 16px;
 }
