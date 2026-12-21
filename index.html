@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route Directory - RouteWise Commute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>RouteWise Commute</h1>
+        <p class="subtitle">Urban shared-transit route and fare guide</p>
+      </div>
+      <nav id="navLinks" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <div class="container status-wrap">
+    <div id="statusMessage" class="alert hidden" role="alert"></div>
+  </div>
+
+  <main class="container main-grid two-col">
+    <!-- Left Card: Add a Route -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Add a Route</h2>
+        <span class="mode-tag">CONTRIBUTE</span>
+      </div>
+
+      <p id="loginPrompt" class="muted hidden">Please <a href="login.html">log in</a> to add a route.</p>
+
+      <form id="routeForm">
+        <div class="form-group">
+          <label for="origin">Origin</label>
+          <input type="text" id="origin" placeholder="e.g. Circle" required />
+        </div>
+
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" placeholder="e.g. Legon" required />
+        </div>
+
+        <div class="form-group">
+          <label for="mode">Transit Mode</label>
+          <select id="mode" required>
+            <option value="">-- Select a Mode --</option>
+            <option value="Tro-tro">Tro-tro</option>
+            <option value="Shared Taxi">Shared Taxi</option>
+            <option value="Bus">Bus</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fare">Typical Fare (GH₵)</label>
+          <input type="number" id="fare" min="0" step="0.5" placeholder="e.g. 8" required />
+        </div>
+
+        <div class="form-group">
+          <label for="travelTime">Approximate Travel Time (minutes)</label>
+          <input type="number" id="travelTime" min="1" placeholder="e.g. 55" required />
+        </div>
+
+        <div class="form-group">
+          <label for="peakNote">Peak-hour Congestion / Delay Note</label>
+          <textarea id="peakNote" rows="3" placeholder="e.g. Heavy traffic 6-9am"></textarea>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Submit Route</button>
+        </div>
+        <p class="hint">New routes appear in the directory once an admin approves them.</p>
+      </form>
+    </section>
+
+    <!-- Right Card: Route Directory -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Route Directory</h2>
+        <span id="routeCount" class="mode-tag">0 ROUTES</span>
+      </div>
+
+      <form id="filterForm">
+        <div class="filter-row">
+          <div class="form-group">
+            <label for="filterOrigin">Origin</label>
+            <input type="text" id="filterOrigin" placeholder="e.g. Circle" />
+          </div>
+          <div class="form-group">
+            <label for="filterDestination">Destination</label>
+            <input type="text" id="filterDestination" placeholder="e.g. Legon" />
+          </div>
+          <div class="form-group">
+            <label for="filterMode">Mode</label>
+            <select id="filterMode">
+              <option value="">All modes</option>
+              <option value="Tro-tro">Tro-tro</option>
+              <option value="Shared Taxi">Shared Taxi</option>
+              <option value="Bus">Bus</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filterMinFare">Min Fare</label>
+            <input type="number" id="filterMinFare" min="0" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="filterMaxFare">Max Fare</label>
+            <input type="number" id="filterMaxFare" min="0" step="0.5" />
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" id="resetBtn" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Origin</th>
+              <th>Destination</th>
+              <th>Mode</th>
+              <th>Fare</th>
+              <th>Time</th>
+              <th>Peak-hour Note</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="routesTableBody">
+            <tr>
+              <td colspan="7" class="empty-state">Loading routes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
